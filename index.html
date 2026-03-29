@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IN Elektra | Storingen & Utiliteit</title>
+    <style>
+        /* === CSS OPMAAK === */
+        :root {
+            --blauw: #0f172a;       
+            --geel: #f59e0b;        
+            --wit: #ffffff;
+            --grijs-licht: #f8fafc;
+            --grijs-tekst: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--grijs-licht);
+            color: var(--grijs-tekst);
+            line-height: 1.6;
+            scroll-behavior: smooth; 
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--blauw);
+            margin-bottom: 10px;
+        }
+
+        /* --- NAVIGATIE & LOGO --- */
+        header {
+            background-color: var(--blauw);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        /* Het nieuwe logo */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font-size: 22px;
+        }
+
+        .logo-icoon {
+            width: 30px;
+            height: 30px;
+            fill: none;
+            stroke: var(--geel);
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .logo-in {
+            background-color: var(--geel);
+            color: var(--blauw);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .logo-tekst {
+            color: var(--wit);
+            font-weight: 600;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: var(--wit);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--geel);
+        }
+
+        /* --- HERO SECTIE --- */
+        #home {
+            height: 100vh;
+            background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.8)), url('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: 60px; 
+        }
+
+        #home h2 {
+            color: var(--wit);
+            font-size: 3rem;
+            max-width: 800px;
+            line-height: 1.2;
+        }
+
+        #home p {
+            color: #f1f5f9;
+            font-size: 1.2rem;
+            margin-top: 15px;
+            max-width: 600px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 15px 30px;
+            background-color: var(--geel);
+            color: var(--blauw);
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #fbbf24;
+        }
+
+        /* --- ALGEMENE SECTIES --- */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .sectie-titel {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 40px;
+        }
+
+        .sectie-titel span {
+            color: var(--geel);
+        }
+
+        /* --- EIS 2: WIE BEN IK & WAT BIED IK --- */
+        .diensten-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .dienst-kaart {
+            background: var(--wit);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--blauw);
+        }
+
+        .dienst-kaart.highlight {
+            border-top: 4px solid var(--geel);
+        }
+
+        .profiel-tekst {
+            background-color: var(--wit);
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        /* --- EIS 1: BEKNOPT PORTFOLIO --- */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .project-kaart {
+            background: var(--wit);
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--geel);
+        }
+
+        .project-kaart h4 {
+            color: var(--blauw);
+        }
+
+        /* --- EIS 3: CONTACT & SOCIALS --- */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: var(--wit);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .contact-info p {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .socials {
+            margin-top: 20px;
+        }
+
+        .socials a {
+            display: inline-block;
+            margin-right: 15px;
+            color: var(--blauw);
+            text-decoration: underline;
+            font-weight: bold;
+        }
+
+        .socials a:hover {
+            color: var(--geel);
+        }
+
+        form input, form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            font-family: inherit;
+        }
+
+        form button {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--blauw);
+            color: var(--wit);
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        form button:hover {
+            background-color: var(--geel);
+            color: var(--blauw);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--blauw);
+            color: var(--wit);
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        /* --- MOBIEL --- */
+        @media (max-width: 768px) {
+            .diensten-grid, .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            #home h2 {
+                font-size: 2rem;
+            }
+            nav ul {
+                display: none; /* Verbergt menu op hele kleine schermen voor de eenvoud */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <svg class="logo-icoon" viewBox="0 0 24 24">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+                <span class="logo-in">IN</span>
+                <span class="logo-tekst">Elektra</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#over-mij">Diensten</a></li>
+                    <li><a href="#portfolio">Projecten</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home">
+        <h2>Gewoon goed werk in elektra en storingen</h2>
+        <p>Hulp nodig bij een groot project of zit je in het donker door een stroomstoring? Ik sta voor je klaar met eerlijk en veilig vakwerk.</p>
+        <a href="#contact" class="btn">Stuur een berichtje</a>
+    </section>
+
+    <section id="over-mij">
+        <h3 class="sectie-titel">Wie ben ik en wat doe ik?</h3>
+        
+        <div class="profiel-tekst">
+            <h4>Even voorstellen</h4>
+            <p>Hoi, ik ben <strong>[Jouw Voornaam]</strong>. Ik ben een zelfstandig elektromonteur met een passie voor de techniek. Ik hou van duidelijkheid en netjes werken. Afspraak is afspraak. Geen gedoe, maar gewoon veilige en goede oplossingen voor jouw elektra.</p>
+        </div>
+
+        <div class="diensten-grid">
+            <div class="dienst-kaart">
+                <h4>Bouw en Utiliteit</h4>
+                <p>Grote klussen in de bouw of op een kantoor? Ik help graag mee als ZZP'er. Denk aan het trekken van kabels, het aansluiten van groepenkasten of het ophangen van nieuwe verlichting. Ik werk goed samen met andere aannemers om de klus te klaren.</p>
+            </div>
+            <div class="dienst-kaart highlight">
+                <h4>Snelle Storingsdienst</h4>
+                <p>Zit je zonder stroom of doet een belangrijke machine het ineens niet meer? Dat is super vervelend en kost geld. Bel me even op. Ik kom zo snel mogelijk langs om het probleem op te sporen en het veilig voor je op te lossen.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <h3 class="sectie-titel">Een paar mooie <span>projecten</span></h3>
+        <p style="text-align: center; margin-bottom: 30px;">Hier ben ik best wel trots op.</p>
+        
+        <div class="portfolio-grid">
+            <div class="project-kaart">
+                <h4>Nieuw kantoor aangesloten</h4>
+                <p>Voor een bedrijf heb ik alle oude elektra vervangen. Ze hebben nu overal veilige stopcontacten, snel internet via vaste kabels en zuinige LED lampen.</p>
+            </div>
+            <div class="project-kaart">
+                <h4>Storing in een fabriek</h4>
+                <p>Een belangrijke machine viel uit door kortsluiting. Ik was er snel bij, heb de kapotte onderdelen gevonden en vervangen. Ze konden diezelfde middag weer verder werken.</p>
+            </div>
+            <div class="project-kaart">
+                <h4>Winkels verbouwen</h4>
+                <p>Samen met een aannemer heb ik geholpen bij het bouwen van een paar nieuwe winkels. Ik heb gezorgd voor de krachtstroom en de noodverlichting.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h3 class="sectie-titel">Kom in <span>contact</span></h3>
+        
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h4>Laten we afspreken</h4>
+                <p>Heb je een klus voor me of zit je met een storing? Laat het me weten. Je kunt me bellen of een mailtje sturen.</p>
+                <br>
+                <p>📞 <strong>06 - 12 34 56 78</strong></p>
+                <p>✉️ <strong>info@inelektra.nl</strong></p>
+                <p>📍 <strong>Ik werk in de buurt van [Jouw Woonplaats]</strong></p>
+
+                <div class="socials">
+                    <p><strong>Je kunt me ook hier vinden:</strong></p>
+                    <a href="#">LinkedIn</a>
+                    <a href="#">Facebook</a>
+                    <a href="#">Instagram</a>
+                </div>
+            </div>
+
+            <div class="contact-form">
+                <form id="contactForm">
+                    <input type="text" id="naam" placeholder="Jouw naam" required>
+                    <input type="email" id="email" placeholder="Jouw e-mail" required>
+                    <textarea id="bericht" rows="4" placeholder="Wat kan ik voor je doen?" required></textarea>
+                    <button type="submit">Verstuur</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 IN Elektra | Examenproject Ondernemend Vakmanschap</p>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Bedankt! Dit is een test voor het examen, de website werkt perfect!');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
